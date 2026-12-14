@@ -390,7 +390,7 @@ class EzRegTaskManager:
                     subtask_deps = subyaml_db[subtask_name][REG_SUBTASK_DEP_TAG]
                 self.__task_subtask_dependencies_[itask].append(subtask_deps)
                 expect_failure = False
-                if REG_SUBTASK_DEP_TAG in subyaml_db[subtask_name]:
+                if REG_SUBTASK_EXPECT_FAILURE_TAG in subyaml_db[subtask_name]:
                     expect_failure = subyaml_db[subtask_name][REG_SUBTASK_EXPECT_FAILURE_TAG]
                 self.__task_subtask_expect_failures_[itask].append(expect_failure)
                 # For pass checks
