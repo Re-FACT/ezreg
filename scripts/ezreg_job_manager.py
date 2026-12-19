@@ -41,6 +41,9 @@ class EzRegJobManager:
     def set_new_thread_wait_time(self, val):
         self.__new_thread_wait_time_ = val
 
+    def check_bin_executable_file(bin_fname: str) -> bool:
+        return shutil.which(bin_fname) is not None or os.path.isfile(bin_fname)
+
     # Create a new job
     def create_job(self, job_name, exp_f):
         if job_name in self.__job_names_:
@@ -193,9 +196,7 @@ class EzRegJobManager:
                 logging.info(f"User choose to perform dryrun\n User may run with \n\t{run_cmd}")
             else:
                 # Check if the binary exists or not
-                if not os.path.dirname(self.__job_tool_bins_[job_idx]) and os.path.isfile(
-                    self.__job_tool_bins_[job_idx]
-                ):
+                if self.check_bin_executable_file(self.__job_tool_bins_[job_idx]):
                     # Open with line-buffering (buffering=1) and UTF-8 encoding
                     with open(log_fname, "w", encoding="utf-8", buffering=1) as log_f:
                         make_process = subprocess.Popen(
