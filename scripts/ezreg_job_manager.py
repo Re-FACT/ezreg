@@ -216,7 +216,9 @@ class EzRegJobManager:
                         if (make_process.wait()) != 0:
                             job_status[job_name] += 1
                 else:
-                    logging.error(f"Binary file {self.__job_tool_bins_[job_idx]} not found. Job '{job_name}' will not run\n")
+                    logging.error(
+                        f"Binary file {self.__job_tool_bins_[job_idx]} not found. Job '{job_name}' will not run\n"
+                    )
                     job_status[job_name] += 1
                     bin_exist = False
 
@@ -411,7 +413,7 @@ class EzRegJobManager:
         if num_passed_jobs < total_num_jobs:
             logging.info(f"Failed tasks:")
             for curr_task_name, curr_status in task_status.items():
-                if curr_status = self.__TASK_STATUS_FAIL__:
+                if curr_status == self.__TASK_STATUS_FAIL__:
                     logging.info(f"\t{curr_task_name}")
 
     # Check if run is successful
