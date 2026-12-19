@@ -188,30 +188,37 @@ class EzRegJobManager:
                 subp_out_target = subprocess.DEVNULL
             logging.debug(f"Run job with the following command:\n\t" + run_cmd)
             # Current, we have to disable checks because PrimeTime has issues when loading library compilers
+            bin_exist = True
             if dryrun:
                 logging.info(f"User choose to perform dryrun\n User may run with \n\t{run_cmd}")
             else:
-                # Open with line-buffering (buffering=1) and UTF-8 encoding
-                with open(log_fname, "w", encoding="utf-8", buffering=1) as log_f:
-                    make_process = subprocess.Popen(
-                        run_cmd,
-                        shell=True,
-                        stdout=subp_out_target,
-                        stderr=subprocess.STDOUT,
-                        text=True,
-                        encoding="utf-8",
-                        errors="replace",
-                        bufsize=1,
-                    )
-                    if subp_out_target == subprocess.PIPE:
-                        for line in make_process.stdout:
-                            sys.stdout.write(
-                                line
-                            )  # Remove this line if you don't want console output
-                            log_f.write(line)
-                            log_f.flush()
-                    if (make_process.wait()) != 0:
-                        job_status[job_name] += 1
+                # Check if the binary exists or not
+                if os.path.isfile(self.__job_tool_bins_[job_idx]):
+                    # Open with line-buffering (buffering=1) and UTF-8 encoding
+                    with open(log_fname, "w", encoding="utf-8", buffering=1) as log_f:
+                        make_process = subprocess.Popen(
+                            run_cmd,
+                            shell=True,
+                            stdout=subp_out_target,
+                            stderr=subprocess.STDOUT,
+                            text=True,
+                            encoding="utf-8",
+                            errors="replace",
+                            bufsize=1,
+                        )
+                        if subp_out_target == subprocess.PIPE:
+                            for line in make_process.stdout:
+                                sys.stdout.write(
+                                    line
+                                )  # Remove this line if you don't want console output
+                                log_f.write(line)
+                                log_f.flush()
+                        if (make_process.wait()) != 0:
+                            job_status[job_name] += 1
+                else:
+                    logging.error(f"Binary file {self.__job_tool_bins_[job_idx]} not found. Job '{job_name}' will not run\n")
+                    job_status[job_name] += 1
+                    bin_exist = False
 
             # Restore
             os.chdir(curr_dir)
@@ -224,7 +231,7 @@ class EzRegJobManager:
             logging.info(job_name + " ends  at" + time_logging_space + end_time_str)
 
             # check log
-            if not dryrun and check_log:
+            if not dryrun and bin_exist and check_log:
                 job_status[job_name] += self.parse_job_log(job_name)
 
             return job_status
@@ -389,12 +396,23 @@ class EzRegJobManager:
                     break
 
         # Show a final summary on pass rate
+        pass_rate = float(num_passed_jobs / total_num_jobs)
+        fail_rate = float(num_passed_jobs / total_num_jobs)
         logging.info("Finished " + str(total_num_jobs) + " jobs")
-        logging.info("\tPassed " + str(num_passed_jobs))
-        logging.info("\tFailed " + str(total_num_jobs - num_passed_jobs))
+        logging.info(f"\tPassed {str(num_passed_jobs)}")
+        logging.info(f"\tFailed {str(total_num_jobs - num_passed_jobs)}")
+        logging.info(f"\tPass rate: {pass_rate:.2%}")
+        logging.info(f"\tFail rate: {fail_rate:.2%}")
 
         logging.info("\n\t[Fail*] Expect fail but it passed in the run")
-        logging.info("\n\t[Pass*] Expect fail but it failed in the run")
+        logging.info("\t[Pass*] Expect fail but it failed in the run")
+
+        # TODO: Show a dash board on failed tests
+        if num_passed_jobs < total_num_jobs:
+            logging.info(f"Failed tasks:")
+            for curr_task_name, curr_status in task_status.items():
+                if curr_status = self.__TASK_STATUS_FAIL__:
+                    logging.info(f"\t{curr_task_name}")
 
     # Check if run is successful
     def num_errors(self):
