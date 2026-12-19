@@ -193,7 +193,9 @@ class EzRegJobManager:
                 logging.info(f"User choose to perform dryrun\n User may run with \n\t{run_cmd}")
             else:
                 # Check if the binary exists or not
-                if os.path.isfile(self.__job_tool_bins_[job_idx]):
+                if not os.path.dirname(self.__job_tool_bins_[job_idx]) and os.path.isfile(
+                    self.__job_tool_bins_[job_idx]
+                ):
                     # Open with line-buffering (buffering=1) and UTF-8 encoding
                     with open(log_fname, "w", encoding="utf-8", buffering=1) as log_f:
                         make_process = subprocess.Popen(
