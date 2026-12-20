@@ -85,12 +85,14 @@ check-format-py:
 	${INFRA_ROOT}/scripts/check-format.sh -py
 
 quick_test:
-# Run quick tests. No tool installation required. Focus on dryrun
+# Run quick tests. No tool installation required. Focus on dryrun. Check all the outputs in the log file. This test is designed to test the logging mode (only to file)
 	echo "==== Quick test ===="
 	${PYTHON_EXEC} scripts/run_ezreg_test.py \
 	--path_config tests/common/path_config.yml \
 	--tut_config tests/common/syn_tool_config.yml \
 	--task tests/common/${REG_TEST_TASK}.yml \
+	--log_file _test_logs/${REG_TEST_TASK}.log \
+	--log_mode file \
 	--dryrun \
 	--root_dir ${PWD} --j ${NUM_JOBS}
 
@@ -101,6 +103,7 @@ reg_test:
 	--path_config tests/common/path_config.yml \
 	--tut_config tests/common/syn_tool_config.yml \
 	--task tests/common/${REG_TEST_TASK}.yml ${CHECK_QOR_FLAG} \
+	--log_file _test_logs/${REG_TEST_TASK}.log \
 	--root_dir ${PWD} --j ${NUM_JOBS}
 
 reg_golden:
@@ -110,6 +113,8 @@ reg_golden:
 	--path_config tests/common/path_config.yml \
 	--tut_config tests/common/syn_tool_config.yml \
 	--task tests/common/${REG_TEST_TASK}.yml \
+	--log_file _test_logs/${REG_TEST_TASK}.log \
+	--log_mode both \
 	--create_golden ${PARSE_REPORT_ONLY_FLAGS} \
 	--root_dir ${PWD} --j ${NUM_JOBS}
 
