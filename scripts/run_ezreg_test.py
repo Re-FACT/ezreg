@@ -13,6 +13,7 @@ import time
 from datetime import timedelta
 import datetime
 import threading
+from pathlib import Path
 import ezreg_script_writer
 import ezreg_tool_manager
 import ezreg_path_manager
@@ -29,14 +30,35 @@ error_codes = {"SUCCESS": 0, "ERROR": 1, "FILE_ERROR": 2}
 #####################################################################
 # Initialize logger
 #####################################################################
-logging.basicConfig(format="%(levelname)s: %(message)s", level=logging.INFO)
+def setup_logging(log_file=None, log_mode="both"):
+    handlers = []
 
+    # Terminal output
+    if not log_file or log_mode == "both":
+        handlers.append(logging.StreamHandler(sys.stdout))
+
+    # File output
+    if log_file:
+        log_path = Path(log_file)
+        try:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            handlers.append(logging.FileHandler(log_path, mode="w"))
+        except OSError as e:
+            print(f"Failed to create log file '{log_path}': {e}", file=sys.stderr)
+            sys.exit(error_codes["FILE_ERROR"])
+        handlers.append(logging.FileHandler(log_file, mode="w"))
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="[%(levelname)s] %(message)s",
+        handlers=handlers,
+        force=True
+    )
 
 #####################################################################
 # Generate the runtime script
 def generate_run_script_fpath(fdir, fname):
     return os.path.join(os.path.abspath(fdir), fname)
-
 
 #####################################################################
 # Generate the runtime script based on a given template and task settings
@@ -98,6 +120,18 @@ if __name__ == "__main__":
         help="Root directory to apply on [ROOT_PATH] variable in all the configuraiton files",
     )
     parser.add_argument(
+        "--log_file",
+        type=str,
+        default=None,
+        help="Specify a log file to which all the messages will be outputted to. If not specified, no log file will be created",
+    )
+    parser.add_argument(
+        "--log_mode",
+        choices=["file", "both"],
+        default="both",
+        help="Output to file only or both terminal and file. Can be [ file | both ]. In file mode, all the outputs will be save in the log file and nothing shown in terminal."
+    )
+    parser.add_argument(
         "--task_select",
         default=ezreg_task_selection.ALL_TASK_SELECTED,
         help="Pick the single task to be run. Useful for debugging. The format is [task1,task2,task3]. By default, all tasks are selected",
@@ -140,6 +174,7 @@ if __name__ == "__main__":
     # parser.add_argument("--report", help="Output status report")
 
     args = parser.parse_args()
+    setup_logging(args.log_file, args.log_mode)
 
     num_errors = 0
 
