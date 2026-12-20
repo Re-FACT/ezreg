@@ -35,3 +35,20 @@ yosys_with_path_var:
   kargs:
     - name: "[YS_SCRIPT_CMD_OPT] [runtime_script]"
     - name: "-l [runtime_log]"
+yosys_fake_path_bin:
+  bin: yosys_fake
+  runtime_script: run.ys
+  runtime_log: run.log
+  options: "kargs"
+  kargs:
+    - name: "-s [runtime_script]"
+    - name: "-l [runtime_log]"
+yosys_fake_file_bin:
+  bin: /opt/build/yosys/bin/yosys_fake
+  runtime_script: run.ys
+  runtime_log: run.log
+  options: "kargs"
+  kargs:
+    - name: "-s [runtime_script]"
+    - name: "-l [runtime_log]"
+

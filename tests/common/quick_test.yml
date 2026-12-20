@@ -20,3 +20,6 @@ reg_tasks:
   - name: no_direct_log
     workspace: "[TASK_ROOT]/no_direct_log/_work"
     subtasks: "[TASK_ROOT]/no_direct_log/config/task.yaml" 
+  - name: check_bin_exist
+    workspace: "[TASK_ROOT]/check_bin_exist/_work"
+    subtasks: "[TASK_ROOT]/check_bin_exist/config/task.yaml" 
