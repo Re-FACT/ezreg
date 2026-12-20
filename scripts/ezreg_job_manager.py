@@ -41,7 +41,7 @@ class EzRegJobManager:
     def set_new_thread_wait_time(self, val):
         self.__new_thread_wait_time_ = val
 
-    def check_bin_executable_file(bin_fname: str) -> bool:
+    def check_bin_executable_file(self, bin_fname):
         return shutil.which(bin_fname) is not None or os.path.isfile(bin_fname)
 
     # Create a new job
