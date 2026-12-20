@@ -8,6 +8,7 @@ import subprocess
 from datetime import timedelta
 from datetime import datetime
 import threading
+import shutil
 import ezreg_log_error_keywords
 
 # Constants
