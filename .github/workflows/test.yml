@@ -179,6 +179,11 @@ jobs:
         run: |
           make reg_test CHECK_QOR=ON
 
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _log/*.log
+
       - name: Runtime file tree
         if: failure()
         run:
@@ -313,6 +318,11 @@ jobs:
         shell: bash
         run: |
           make reg_golden PARSE_REPORT_ONLY=ON
+
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _log/*.log
 
       - name: Runtime file tree
         if: failure()
