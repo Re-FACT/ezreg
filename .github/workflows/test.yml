@@ -53,6 +53,11 @@ jobs:
         run: |
           make quick_test
 
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _log/*.log
+
   reg_test:
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
