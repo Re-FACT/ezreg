@@ -53,6 +53,11 @@ jobs:
         run: |
           make quick_test
 
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _test_logs/*.log
+
   reg_test:
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
@@ -173,6 +178,11 @@ jobs:
         shell: bash
         run: |
           make reg_test CHECK_QOR=ON
+
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _test_logs/*.log
 
       - name: Runtime file tree
         if: failure()
@@ -308,6 +318,11 @@ jobs:
         shell: bash
         run: |
           make reg_golden PARSE_REPORT_ONLY=ON
+
+      - name: Show test log
+        shell: bash
+        run: |
+          cat _test_logs/*.log
 
       - name: Runtime file tree
         if: failure()
