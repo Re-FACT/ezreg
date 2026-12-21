@@ -32,6 +32,14 @@ A short version of command-line options can be shown by calling the help desk th
 
   A yaml file contains a list of root paths to be used in task configuration file
 
+.. option:: --log_file <string>
+
+  Output all the messages to a log file. For example, ``--log_file ../logs/test.log``. If not specified, no log file will be outputted to. 
+
+.. option:: --log_mode <string>
+
+  Can be [ ``file`` | ``both`` ]. Specify if the log can be printed on file, terminal or both. If not specified, when a log file is specifed, messages will be outputted to both log file and terminal. If not specified, when a log file is not specified, messages will be outputted to terminal only. 
+
 .. option:: --dryrun
 
   Perform dry-run without running TUT. Useful for debugging.
