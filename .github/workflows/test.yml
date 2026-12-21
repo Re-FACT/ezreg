@@ -56,7 +56,7 @@ jobs:
       - name: Show test log
         shell: bash
         run: |
-          cat _log/*.log
+          cat _test_logs/*.log
 
   reg_test:
     name: ${{ matrix.config.name }}
@@ -182,7 +182,7 @@ jobs:
       - name: Show test log
         shell: bash
         run: |
-          cat _log/*.log
+          cat _test_logs/*.log
 
       - name: Runtime file tree
         if: failure()
@@ -322,7 +322,7 @@ jobs:
       - name: Show test log
         shell: bash
         run: |
-          cat _log/*.log
+          cat _test_logs/*.log
 
       - name: Runtime file tree
         if: failure()
