@@ -27,6 +27,7 @@ import ezreg_task_selection
 #####################################################################
 error_codes = {"SUCCESS": 0, "ERROR": 1, "FILE_ERROR": 2}
 
+
 #####################################################################
 # Initialize logger
 #####################################################################
@@ -49,16 +50,15 @@ def setup_logging(log_file=None, log_mode="both"):
         handlers.append(logging.FileHandler(log_file, mode="w"))
 
     logging.basicConfig(
-        level=logging.INFO,
-        format="[%(levelname)s] %(message)s",
-        handlers=handlers,
-        force=True
+        level=logging.INFO, format="[%(levelname)s] %(message)s", handlers=handlers, force=True
     )
+
 
 #####################################################################
 # Generate the runtime script
 def generate_run_script_fpath(fdir, fname):
     return os.path.join(os.path.abspath(fdir), fname)
+
 
 #####################################################################
 # Generate the runtime script based on a given template and task settings
@@ -129,7 +129,7 @@ if __name__ == "__main__":
         "--log_mode",
         choices=["file", "both"],
         default="both",
-        help="Output to file only or both terminal and file. Can be [ file | both ]. In file mode, all the outputs will be save in the log file and nothing shown in terminal."
+        help="Output to file only or both terminal and file. Can be [ file | both ]. In file mode, all the outputs will be save in the log file and nothing shown in terminal.",
     )
     parser.add_argument(
         "--task_select",
