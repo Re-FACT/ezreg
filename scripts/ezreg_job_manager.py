@@ -403,7 +403,7 @@ class EzRegJobManager:
 
         # Show a final summary on pass rate
         pass_rate = float(num_passed_jobs / total_num_jobs)
-        fail_rate = float(num_passed_jobs / total_num_jobs)
+        fail_rate = float((total_num_jobs - num_passed_jobs) / total_num_jobs)
         logging.info("Finished " + str(total_num_jobs) + " jobs")
         logging.info(f"\tPassed {str(num_passed_jobs)}")
         logging.info(f"\tFailed {str(total_num_jobs - num_passed_jobs)}")
