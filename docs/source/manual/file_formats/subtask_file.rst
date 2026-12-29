@@ -69,7 +69,7 @@ Syntax
 
   Specify the metrics to be extracted from the report files. See details in :ref:`file_format_qor_check_keyword_file`
 
-.. option:: expect_failures="<bool>"
+.. option:: expect_failure="<bool>"
 
   Define if the testcase is expected to be failed. By default, it is ``false``.
 
